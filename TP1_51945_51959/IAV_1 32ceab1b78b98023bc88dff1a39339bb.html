@@ -1,0 +1,710 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>IAV_1</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="32ceab1b-78b9-8023-bc88-dff1a39339bb" class="page sans"><header><img class="page-cover-image" src="IAV_1/image%202.png" style="object-position:center 25.549999999999994%"/><div class="page-header-icon page-header-icon-with-cover"><img class="icon" src="IAV_1/Minecraft-Logo-PNG-Photos.png"/></div><h1 class="page-title" dir="auto">IAV_1</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="32feab1b-78b9-8000-841d-f90458300d44"><div style="font-size:1.5em"><img class="icon notion-static-icon" src="https://www.notion.so/icons/friends_gray.svg"/></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="32feab1b-78b9-80b2-b212-e83d3da532d0" class="">Gianni Floriddia - 51945</p></div><div style="display:contents" dir="auto"><p id="32feab1b-78b9-8036-a304-f88f7fc96c4d" class="">Pedro Marques - 51959</p></div><div style="display:contents" dir="auto"><p id="32feab1b-78b9-8045-b71a-d9c2afd86f8e" class="">26/03/2026</p></div></div></figure></div><div style="display:contents" dir="ltr"><nav id="32feab1b-78b9-8055-b3fa-cbe350c239d6" class="block-color-gray table_of_contents"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#32feab1b-78b9-80f3-9976-d1e1455ccbb2">1. O Meu Mundo</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#32feab1b-78b9-80d0-92ac-d02c172503c2">2. Como Funciona</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#32feab1b-78b9-8066-8402-c3d2a3d94002">3. Decisões e Compromissos</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#32feab1b-78b9-80d8-86e1-cecb19c10a26">4. Performance</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#32feab1b-78b9-80cd-bb5f-c3ef451821a8">5. O Que Ficou Por Fazer</a></div></nav></div><div style="display:contents" dir="auto"><h2 id="32feab1b-78b9-80f3-9976-d1e1455ccbb2" class="">1. O Meu Mundo</h2></div><div style="display:contents" dir="auto"><p id="32feab1b-78b9-80ae-8031-df77d950b31e" class="">O nosso projeto consiste num mundo de blocos gerado procedimentalmente, focado na criação de um ambiente contínuo e orgânico. Em vez de biomas isolados com fronteiras abruptas, optámos por criar um terreno onde os biomas transitam suavemente entre si, tanto na sua topografia como na sua composição.</p></div><div style="display:contents" dir="auto"><p id="32feab1b-78b9-80db-b308-c5d580814d37" class="">O mundo divide-se em três macro-regiões principais: Desertos, Planícies e zonas de Montanha. A atmosfera gerada incentiva a exploração, não só pela superfície variada, que inclui variações de altitude irregulares e manchas naturais de terreno, mas também pelo subsolo, que esconde grutas e minérios raros como carvão e diamantes.</p></div><div style="display:contents" dir="ltr"><figure id="32ceab1b-78b9-80d3-85dd-d786ac72901f" class="image"><a href="IAV_1/e15c8223-4219-448c-98b5-b633c01bbe47.png"><img style="width:720px" src="IAV_1/e15c8223-4219-448c-98b5-b633c01bbe47.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="32feab1b-78b9-80d0-92ac-d02c172503c2" class="">2. Como Funciona</h2></div><div style="display:contents" dir="auto"><p id="32feab1b-78b9-800f-b2ca-e8b6b8de779d" class="">A arquitetura do projeto baseia-se na divisão do mundo em &quot;Chunks&quot; de 16x128x16 blocos. O sistema é gerido centralmente para garantir que o mundo seja infinito na perspetiva do jogador.</p></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-8001-899b-cb99427a90d1" class="bulleted-list"><li style="list-style-type:disc"><strong>Gestão Dinâmica do Mundo:</strong> O<em> worldManager</em> monitoriza a posição do jogador e converte-a em coordenadas de chunk. Utilizando um dicionário (<em>activeChunks</em>) para acesso imediato aos dados, o sistema carrega novos chunks num raio definido (<em>renderDistance</em>) e destrói os que ficam para trás.</li></ul></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-80b5-92b1-ef5d7e4fdf9f" class="bulleted-list"><li style="list-style-type:disc"><strong>Geração de Terreno e Biomas:</strong> Utilizamos um mapa de ruído Perlin 2D de baixa escala (<em>biomeScale = 0.005f</em>) para determinar o bioma. A altura base do terreno é gerada através de Fractional Brownian Motion (FBm), e o seu relevo é manipulado dinamicamente dependendo do bioma atual.</li></ul></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-8067-bf3b-dd42d68164cf" class="bulleted-list"><li style="list-style-type:disc"><strong>Ruído 3D e Grutas:</strong> Para o subsolo, utilizamos ruído Perlin 3D  combinado com a profundidade para determinar a densidade da pedra. As grutas são escavadas usando um algoritmo de <em>CarveWorm </em>que viaja pelo chunk alterando blocos sólidos para ar com base em direções geradas por ruído.</li></ul></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-808a-b659-ede8da20c057" class="bulleted-list"><li style="list-style-type:disc"><strong>Texturização (Atlas):</strong> As malhas 3D são construídas inteiramente por código. Para texturizar, calculamos as coordenadas UV de cada face do bloco de forma a mapear uma secção específica de um Atlas de texturas 16x16, permitindo variações consoante o tipo de bloco e a face (topo, base ou lado).</li></ul></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-80b9-9f2a-d22e1c503782" class="bulleted-list"><li style="list-style-type:disc"><strong>Interação:</strong> O jogador pode colocar ou destruir blocos através de Raycasting. O script converte o ponto de impacto global em coordenadas locais do chunk, altera o tipo de bloco na matriz <em>chunkData</em> e aciona a reconstrução da malha (<em>DrawChunk</em>). Se a alteração ocorrer na fronteira de um chunk, o vizinho também é atualizado.</li></ul></div><div style="display:contents" dir="ltr"><figure id="32feab1b-78b9-803e-ac25-ced34bbfec8f" class="image"><a href="IAV_1/image.png"><img style="width:703.9921875px" src="IAV_1/image.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="32feab1b-78b9-8066-8402-c3d2a3d94002" class="">3. Decisões e Compromissos</h2></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-8003-bcec-d9c15d388259" class="bulleted-list"><li style="list-style-type:disc"><strong>Transições de Biomas vs. Condicionais Simples:</strong> Em vez de usar blocos de código <em>if/else </em>rígidos para separar biomas, utilizámos as funções matemáticas <em>Mathf.SmoothStep</em> e <em>Mathf.Lerp</em>. Isto interpolou o multiplicador de altura e a elevação base, evitando subidas bruscas irrealistas entre a planície e a montanha.</li></ul></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-80d7-9904-e680458c573f" class="bulleted-list"><li style="list-style-type:disc"><strong>Mistura de Superfície vs. Camadas Fixas:</strong> Para evitar linhas horizontais perfeitas na transição entre relva, pedra, neve e areia, aplicámos um ruído secundário rápido (<em>noiseMistura</em>). Isto cria uma variação de altitude irregular (de -3 a +3 blocos), criando um efeito visual de tranisção.</li></ul></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-8037-8cdd-db96a0f2bed9" class="bulleted-list"><li style="list-style-type:disc"><strong>Geração Assíncrona vs. Bloqueio de Frame:</strong> A construção de novos chunks enquanto o jogador caminha causaria solavancos no jogo se fosse feita num único frame. Para resolver isto, dividimos a geração usando uma <em>Coroutine</em> (<em>BuildChunks</em>), construindo apenas um número limitado de chunks por frame, optámos por utilizar um chunk por frame, para que o jogo tivesse uma gameplay fluída na maioria dos computadores.</li></ul></div><div style="display:contents" dir="ltr"><figure id="32ceab1b-78b9-8070-be1f-e3282cdc9e4d" class="image"><a href="IAV_1/image%201.png"><img style="width:703.984375px" src="IAV_1/image%201.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="32feab1b-78b9-80d8-86e1-cecb19c10a26" class="">4. Performance</h2></div><div style="display:contents" dir="auto"><p id="32feab1b-78b9-803b-90f6-dd75dec6427a" class="">A otimização foi uma prioridade constante para manter o jogo fluido num mundo procedimental dinâmico.</p></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-8096-a27b-d5e8bef06d71" class="bulleted-list"><li style="list-style-type:disc"><strong>Face Culling Direcional:</strong> Na construção da malha de cada chunk, implementámos uma verificação rigorosa de vizinhança (<em>HasSolidNeighbour</em>). Uma face de um cubo só adiciona vértices à malha final se o bloco adjacente não for sólido ou for ar. Isto reduziu drasticamente a quantidade de geometria renderizada.</li></ul></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-80d4-8f49-d3c52eb98abc" class="bulleted-list"><li style="list-style-type:disc"><strong>Redução de Draw Calls:</strong> Graças à unificação de todas as malhas de um chunk num único <em>MeshRenderer</em> e à utilização do Atlas de Texturas, conseguimos reduzir o processo de desenho de um chunk inteiro a apenas 1 <em>draw call</em>.</li></ul></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-80dd-a087-eaf06946d5f7" class="bulleted-list"><li style="list-style-type:disc"><strong>Métricas Atuais (Aproximadas):</strong><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-8052-b193-fb29ab5040b9" class="bulleted-list"><li style="list-style-type:circle"><strong>FPS Médios (Render Distance 10):</strong> 60fps</li></ul></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-8046-9760-fc74e3fbf31b" class="bulleted-list"><li style="list-style-type:circle"><strong>Triângulos por Frame:</strong> ~700k</li></ul></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-80cd-80c6-e54478c29eba" class="bulleted-list"><li style="list-style-type:circle"><strong>Picos de Latência:</strong> Ocorrem ligeiramente ao desbloquear chunks.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="32feab1b-78b9-80cd-bb5f-c3ef451821a8" class="">5. O Que Ficou Por Fazer</h2></div><div style="display:contents" dir="auto"><p id="32feab1b-78b9-8068-ac52-fa81ec33b1b2" class="">Se tivéssemos mais tempo para expandir este protótipo, focar-nos-íamos nas seguintes áreas para aumentar a profundidade mecânica e visual:</p></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-8081-9a46-e3613294ddbc" class="bulleted-list"><li style="list-style-type:disc"><strong>Geração de Flora e Estruturas:</strong> Adicionaríamos árvores, cactos e relva alta. O desafio técnico seria garantir que as árvores gerassem corretamente quando as suas copas ultrapassam a fronteira de um chunk para outro vizinho que ainda não foi carregado.</li></ul></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-806c-b0d5-f77203c45485" class="bulleted-list"><li style="list-style-type:disc"><strong>Água e Fluidos:</strong> Implementaríamos blocos de água com malhas ligeiramente mais baixas e regras de transparência.</li></ul></div><div style="display:contents" dir="auto"><ul id="32feab1b-78b9-80ae-9f02-e8eb8cbe0f91" class="bulleted-list"><li style="list-style-type:disc"><strong>Iluminação Procedimental:</strong> Implementar um sistema iluminação onde as cavernas fiquem escuras.</li></ul></div><div style="display:contents" dir="ltr"><figure id="32ceab1b-78b9-8092-a617-c6e8a9c12559" class="image"><a href="IAV_1/d9e070a3-2368-4e20-be40-c59d31866b8e.png"><img style="width:479.10364145658264px" src="IAV_1/d9e070a3-2368-4e20-be40-c59d31866b8e.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="32feab1b-78b9-80dd-a71b-dc7a128659c3"><div class="source"><a href="IAV_1/GianniFlorridia_51945_PedroMarques_51959_IAV_MiniProjeto1.unitypackage">GianniFlorridia_51945_PedroMarques_51959_IAV_MiniProjeto1.unitypackage</a></div></figure></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
